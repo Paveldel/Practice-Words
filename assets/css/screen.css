@@ -1,0 +1,57 @@
+body {
+    text-transform: lowercase;
+    background-color: #323437;
+    font-family: "Roboto Mono", "Roboto Mono", "Vazirmatn", monospace;
+    font-size: 2rem;
+    padding: 5rem;
+}
+
+.textarea {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.word {
+    width: min-content;
+    margin-right: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.completed :not(:is(.correct, .incorrect)) {
+    text-decoration: underline;
+    text-decoration-color: #e55d5d;
+}
+
+.letter {
+    color: #767671;
+    display: inline;
+}
+
+.letter.correct {
+    color: #d1d0c5;
+}
+
+.letter.incorrect {
+    color: #e55d5d;
+}
+
+.letter.incorrect.extra {
+    color: #6e1e1e;
+}
+
+.active .letter.cursor::before, .active :last-child:is(.correct, .incorrect)::after {
+    display: inline-block;
+    position: absolute;
+    height: 2rem;
+    width: 0.125rem;
+    border-radius: 0.0625rem;
+    background-color: #e7eb5f;
+    content: "";
+    animation: blink-animation 1s steps(2, start) infinite;
+}
+
+@keyframes blink-animation {
+  to {
+    visibility: hidden;
+  }
+}
